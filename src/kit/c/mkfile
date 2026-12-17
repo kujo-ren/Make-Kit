@@ -1,0 +1,6 @@
+Build() {
+    Clean:
+    pws: gcc -O2 -Wall -Wextra src/main.c -Iinclude -o build/app.exe
+    bash: gcc -O2 -Wall -Wextra src/main.c -Iinclude -o build/app
+    all: echo Build finished
+}
