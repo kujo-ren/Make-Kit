@@ -1,0 +1,6 @@
+Build() {
+    Clean:
+    pws: g++ -O2 -Wall -Wextra -std=c++17 src/main.cpp -Iinclude -o build/app.exe
+    bash: g++ -O2 -Wall -Wextra -std=c++17 src/main.cpp -Iinclude -o build/app
+    all: echo Build finished
+}
