@@ -6,8 +6,8 @@ from pathlib import Path
 
 # 辞書でURLを
 URLS = {
-    "Windows": "https://github.com/kujo-ren/Make-Kit/releases/download/V0.0.1/mk.exe",
-    "Linux": "https://github.com/kujo-ren/Make-Kit/releases/download/V0.0.1/mk",
+    "Windows": "https://github.com/kujo-ren/Make-Kit/releases/latest/download/mk.exe",
+    "Linux": "https://github.com/kujo-ren/Make-Kit/releases/latest/download/mk",
 }
 
 system = platform.system()

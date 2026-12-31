@@ -37,6 +37,7 @@ static void print_usage(void) {
     printf("Make Kit (mk)\n");
     printf("  mk -v, --version    show version\n");
     printf("  mk -h, --help       show this help\n");
+    printf("  mk update           download and install the latest release\n");
     printf("  mk                  build using ./mkfile\n");
     printf("  mk clean            clean build/ (or dist/)\n");
     printf("  mk kit list         list available project templates\n");
@@ -83,6 +84,10 @@ int main(int argc, char ** argv) {
     if (argc == 2 && (STR_EQ(argv[1], "-h") || STR_EQ(argv[1], "--help"))) {
         print_usage();
         return 0;
+    }
+
+    if (argc == 2 && STR_EQ(argv[1], "update")) {
+        return update_makekit();
     }
 
     if (argc == 3 && STR_EQ(argv[1], "kit") && STR_EQ(argv[2], "list")) {

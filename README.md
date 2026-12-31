@@ -37,6 +37,7 @@ python Path_setup.py C:\path\to\Make-Kit
 ```text
 mk -v                 バージョン表示
 mk --help             ヘルプ表示
+mk update             最新リリースへの更新（Windows）
 mk kit list           利用可能なテンプレート一覧
 mk Python kit MyApp   Pythonプロジェクト作成
 mk C# kit MyApp       C#プロジェクト作成
@@ -44,4 +45,6 @@ mk Rust kit MyApp     Rustプロジェクト作成
 ```
 
 C、C++テンプレートも引き続き利用できます。各テンプレートの`mkfile`からビルド・実行できます。
+`mk update`はGitHub Releasesの最新`mk.exe`をダウンロードし、実行終了後に既存ファイルを退避して置き換えます。
+更新が完了するとWindowsのポップアップが表示されます。
 

@@ -26,7 +26,7 @@
 #define MAKEKIT_H
 
 #include <stddef.h>
-#define MK_VERSION "0.0.1"
+#define MK_VERSION "0.1.0"
 #define MK_MAX_LINE 1024
 #define MK_MAX_CMD 1024
 #define MK_MAX_CMDS 64
@@ -61,5 +61,6 @@ int run_build(const MkFile *mk);
 // kit.c
 int get_exe_dir(char *buf, size_t size);
 int create_kit_project(const char *lang_dir, const char *project_name);
+int update_makekit(void);
 
 #endif 
