@@ -1,0 +1,5 @@
+Build() {
+    pws: cargo build
+    bash: cargo build
+    all: echo Rust template is ready
+}

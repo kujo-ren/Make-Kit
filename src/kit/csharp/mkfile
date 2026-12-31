@@ -1,0 +1,5 @@
+Build() {
+    pws: dotnet build
+    bash: dotnet build
+    all: echo CSharp template is ready
+}

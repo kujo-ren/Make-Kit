@@ -1,0 +1,10 @@
+/build/
+/dist/
+/mk
+/mk.exe
+__pycache__/
+*.py[cod]
+.pytest_cache/
+bin/
+obj/
+target/

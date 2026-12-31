@@ -26,6 +26,7 @@
 #define MAKEKIT_H
 
 #include <stddef.h>
+#define MK_VERSION "0.0.1"
 #define MK_MAX_LINE 1024
 #define MK_MAX_CMD 1024
 #define MK_MAX_CMDS 64

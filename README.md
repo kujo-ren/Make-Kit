@@ -16,3 +16,32 @@
 | Linux | ./mk | 未テスト |
 | mac | 未対応 | 未テスト |
 
+## PATHへの追加
+
+Make-Kitをユーザー専用の場所にインストールしてPATHに追加します。指定したディレクトリに
+`mk`（Windowsでは`mk.exe`）があればそこからコピーし、なければ`mk_setup.py`で自動インストールします。
+`src/kit`のテンプレートも実行ファイルの隣へコピーします。
+インストール先はWindowsでは`%LOCALAPPDATA%\Make-Kit\bin`、Linuxでは`~/.local/bin`です。
+プロジェクトフォルダを削除しても、インストールした`mk`とPATH設定は残ります。
+WindowsではPATH反映のためVS Codeを再起動してください。現在のPowerShellだけで反映する場合は
+`$env:Path += ";$env:LOCALAPPDATA\Make-Kit\bin"`を実行します。
+
+```bash
+python Path_setup.py C:\path\to\Make-Kit
+```
+
+ディレクトリを省略すると、カレントディレクトリから`mk`を探します。
+
+## コマンド
+
+```text
+mk -v                 バージョン表示
+mk --help             ヘルプ表示
+mk kit list           利用可能なテンプレート一覧
+mk Python kit MyApp   Pythonプロジェクト作成
+mk C# kit MyApp       C#プロジェクト作成
+mk Rust kit MyApp     Rustプロジェクト作成
+```
+
+C、C++テンプレートも引き続き利用できます。各テンプレートの`mkfile`からビルド・実行できます。
+

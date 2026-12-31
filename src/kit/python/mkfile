@@ -1,0 +1,5 @@
+Build() {
+    pws: python main.py
+    bash: python3 main.py
+    all: echo Python template is ready
+}

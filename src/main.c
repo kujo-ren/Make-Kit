@@ -35,14 +35,70 @@
 
 static void print_usage(void) {
     printf("Make Kit (mk)\n");
+    printf("  mk -v, --version    show version\n");
+    printf("  mk -h, --help       show this help\n");
     printf("  mk                  build using ./mkfile\n");
     printf("  mk clean            clean build/ (or dist/)\n");
-    printf("  mk C kit <name>     create C project from kit/c\n");
-    printf("  mk C++ kit <name>   create C++ project from kit/cpp\n");
+    printf("  mk kit list         list available project templates\n");
+    printf("  mk <language> kit <name>  create a project from a template\n");
+    printf("  languages: C, C++, Python, C#, Rust\n");
+}
+
+static const char *kit_language_dir(const char *language) {
+    if (STR_EQ(language, "C")) {
+        return "c";
+    }
+    if (STR_EQ(language, "C++") || STR_EQ(language, "cpp") || STR_EQ(language, "cxx")) {
+        return "cpp";
+    }
+    if (STR_EQ(language, "Python") || STR_EQ(language, "py")) {
+        return "python";
+    }
+    if (STR_EQ(language, "C#") || STR_EQ(language, "csharp") || STR_EQ(language, "cs")) {
+        return "csharp";
+    }
+    if (STR_EQ(language, "Rust") || STR_EQ(language, "rs")) {
+        return "rust";
+    }
+    return NULL;
+}
+
+static void print_kit_languages(void) {
+    printf("Available project templates:\n");
+    printf("  C       (C)\n");
+    printf("  C++     (C++, cpp, cxx)\n");
+    printf("  Python  (Python, py)\n");
+    printf("  C#      (C#, csharp, cs)\n");
+    printf("  Rust    (Rust, rs)\n");
 }
 
 int main(int argc, char ** argv) {
     MkFile mk;
+
+    if (argc == 2 && (STR_EQ(argv[1], "-v") || STR_EQ(argv[1], "--version"))) {
+        printf("Make-Kit %s\n", MK_VERSION);
+        return 0;
+    }
+
+    if (argc == 2 && (STR_EQ(argv[1], "-h") || STR_EQ(argv[1], "--help"))) {
+        print_usage();
+        return 0;
+    }
+
+    if (argc == 3 && STR_EQ(argv[1], "kit") && STR_EQ(argv[2], "list")) {
+        print_kit_languages();
+        return 0;
+    }
+
+    if (argc == 4 && STR_EQ(argv[2], "kit")) {
+        const char *lang_dir = kit_language_dir(argv[1]);
+        if (lang_dir == NULL) {
+            fprintf(stderr, "error: unsupported kit language '%s'\n", argv[1]);
+            print_kit_languages();
+            return 1;
+        }
+        return create_kit_project(lang_dir, argv[3]);
+    }
 
     //mk:Build処理
     if (argc == 1) {
@@ -61,18 +117,6 @@ int main(int argc, char ** argv) {
             return 1;
         }
         return run_clean(&mk);
-    }
-    /* mk C kit <name> Cのテンプレ処理
-    * あとmk C++ kit <name>
-    * のC++のテンプレ処理をやる
-    */
-    if (argc == 4 && STR_EQ(argv[2], "kit")) {
-        if (STR_EQ(argv[1], "C")) {
-            return create_kit_project("c", argv[3]);
-        }
-        if (STR_EQ(argv[1], "C++") || STR_EQ(argv[1], "cpp")) {
-            return create_kit_project("cpp", argv[3]);
-        }
     }
     print_usage();
     return 1;
